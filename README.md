@@ -31,6 +31,10 @@ Build a platform where authorized users can:
 
 ## Current Status
 
+Engineers can open **Infrastructure Designer** in the portal to edit a sample
+architecture and save a draft in their browser. See the [blueprint schema and
+designer limits](docs/INFRASTRUCTURE-DESIGNER.md).
+
 The Infrastructure page offers a read-only EC2 inventory and a separately gated,
 default-disabled EC2 demo. The inventory compares instance
 IDs with the isolated EC2-only Terraform state and reports ownership as unknown

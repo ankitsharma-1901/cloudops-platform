@@ -15,6 +15,10 @@ cost analysis, and operational recommendations.
 
 ## 2. Technology Stack
 
+The [Infrastructure Designer](INFRASTRUCTURE-DESIGNER.md) uses the portal's
+engineer access check and a React canvas. Its versioned blueprint is stored
+locally in the browser. The designer has no backend write path.
+
 | Component | Technology |
 |---|---|
 | Frontend | Next.js, React, TypeScript |

@@ -6,6 +6,7 @@ export default function PortalNavigation({ roles }: { roles: string[] }) {
     {roles.includes("engineer") && <>
       <Link href="/requests/new">Create Infrastructure</Link>
       <Link href="/infrastructure">Infrastructure</Link>
+      <Link href="/infrastructure/designer">Infrastructure Designer</Link>
       <Link href="/requests">Activity</Link>
     </>}
     {roles.includes("approver") && <Link href="/approvals">Approvals</Link>}

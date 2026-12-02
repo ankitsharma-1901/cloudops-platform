@@ -12,6 +12,10 @@ infrastructure execution agent.
 
 ## 2. AI Feature 1: Infrastructure Assistant
 
+The first [Infrastructure Designer milestone](INFRASTRUCTURE-DESIGNER.md)
+provides a manual editor for structured blueprints. Natural-language generation
+is a future milestone.
+
 ### Goal
 
 Convert natural-language infrastructure

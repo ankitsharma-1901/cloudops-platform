@@ -4,6 +4,7 @@ import PortalNavigation from "../components/portal-navigation";
 import Requests from "../app/requests/page";
 import NewRequest from "../app/requests/new/page";
 import Approvals from "../app/approvals/page";
+import InfrastructureDesignerPage from "../app/infrastructure/designer/page";
 import RequestDetails from "../app/requests/[id]/page";
 
 const mockUser = vi.hoisted(() => ({ get: vi.fn() }));
@@ -19,7 +20,7 @@ vi.mock("../components/approval-queue", () => ({ default: () => <p>Approval queu
 describe("portal screens and navigation", () => {
   it.each([
     { roles: [], names: ["Dashboard"] },
-    { roles: ["engineer"], names: ["Dashboard", "Create Infrastructure", "Infrastructure", "Activity"] },
+    { roles: ["engineer"], names: ["Dashboard", "Create Infrastructure", "Infrastructure", "Infrastructure Designer", "Activity"] },
     { roles: ["approver"], names: ["Dashboard", "Approvals"] },
   ])("shows only role-appropriate navigation for $roles", ({ roles, names }) => {
     render(<PortalNavigation roles={roles} />);
@@ -28,7 +29,20 @@ describe("portal screens and navigation", () => {
     if (roles.includes("engineer")) {
       expect(screen.getByRole("link", { name: "Activity" })).toHaveAttribute("href", "/requests");
       expect(screen.getByRole("link", { name: "Create Infrastructure" })).toHaveAttribute("href", "/requests/new");
+      expect(screen.getByRole("link", { name: "Infrastructure Designer" })).toHaveAttribute("href", "/infrastructure/designer");
     }
+  });
+
+  it.each([null, { id: "approver", roles: ["approver"] }])("restricts direct designer access for %j", async (user) => {
+    mockUser.get.mockResolvedValue(user);
+    render(await InfrastructureDesignerPage());
+    expect(screen.getByRole("alert")).toHaveTextContent("Access restricted");
+  });
+
+  it("opens the designer for engineers", async () => {
+    mockUser.get.mockResolvedValue({ id: "engineer", roles: ["engineer"] });
+    render(await InfrastructureDesignerPage());
+    expect(screen.getByRole("region", { name: "Architecture canvas" })).toBeInTheDocument();
   });
 
   it("keeps history separate from the request form", async () => {
